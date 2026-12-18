@@ -51,3 +51,4 @@ function writeDossier(): void {
 
 copyEntryFiles();
 writeDossier();
+if (!process.exitCode) console.log(`main.ts: dossier.json written to ${outputDir}`);

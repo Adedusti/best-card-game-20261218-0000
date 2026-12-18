@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — Duel of the Twin Currents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔥%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+
+<main id="stage">
+  <!-- ======================= TITLE SCREEN ======================= -->
+  <section id="title-screen" class="screen">
+    <div class="title-glow" aria-hidden="true"></div>
+    <p class="title-kicker">A LANE-DUEL CARD GAME</p>
+    <h1 class="game-title"><span class="t-ember">EMBER</span><span class="t-amp">&amp;</span><span class="t-tide">TIDE</span></h1>
+    <p class="title-sub">Duel of the Twin Currents — summon creatures into three elemental lanes,
+      ride the counter-cycle, and bring Maera the Tidecaller from 20 life to zero.</p>
+
+    <div id="title-fan" aria-hidden="true"></div>
+
+    <div class="title-panels">
+      <div class="pick-panel">
+        <h2>1 · Choose your deck</h2>
+        <div id="deck-pick" class="pick-row"></div>
+      </div>
+      <div class="pick-panel">
+        <h2>2 · Rival strength</h2>
+        <div id="difficulty-pick" class="pick-row"></div>
+      </div>
+    </div>
+
+    <div class="title-actions">
+      <button id="start-duel" class="btn btn-hero" type="button">⚔&ensp;Begin the Duel</button>
+      <button id="title-help" class="btn btn-ghost" type="button">How to play</button>
+    </div>
+    <p class="title-keys">Mouse: click a card, then a glowing lane or target &ensp;·&ensp;
+      Keys: <kbd>1</kbd>–<kbd>8</kbd> select · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> lane · <kbd>Space</kbd> end turn · <kbd>H</kbd> help</p>
+  </section>
+
+  <!-- ======================= DUEL TABLE ======================= -->
+  <section id="table-screen" class="screen hidden">
+    <div id="board">
+      <header id="rival-bar">
+        <div id="rival-hero" class="hero-chip rival"></div>
+        <div id="rival-hand" aria-label="Rival hand"></div>
+        <div id="rival-piles" class="piles"></div>
+      </header>
+
+      <div id="rival-lanes" class="lane-row rival"></div>
+
+      <div id="lane-ribbon"></div>
+
+      <div id="player-lanes" class="lane-row player"></div>
+
+      <footer id="player-bar">
+        <div id="player-piles" class="piles"></div>
+        <div id="player-hand" aria-label="Your hand"></div>
+        <div id="player-hero" class="hero-chip player"></div>
+      </footer>
+    </div>
+
+    <aside id="sidebar">
+      <div id="turn-banner">Your turn</div>
+      <div id="energy-orb" title="Aether: spend it to play cards"></div>
+      <button id="end-turn" class="btn btn-end" type="button">End Turn ⏵</button>
+      <div id="hint-line">Click a glowing card to play it.</div>
+      <h3 class="log-title">Duel log</h3>
+      <ol id="duel-log"></ol>
+      <div class="side-buttons">
+        <button id="help-btn" class="btn btn-small" type="button">? Help</button>
+        <button id="pause-btn" class="btn btn-small" type="button">❚❚ Pause</button>
+        <button id="mute-btn" class="btn btn-small" type="button">♪ Sound</button>
+      </div>
+      <div id="cycle-legend"></div>
+    </aside>
+  </section>
+
+  <!-- ======================= OVERLAYS ======================= -->
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+  <div id="fx-layer" aria-hidden="true"></div>
+  <div id="toast" class="hidden" role="status"></div>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
